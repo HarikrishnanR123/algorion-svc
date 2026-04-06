@@ -1,0 +1,52 @@
+plugins {
+    id "io.micronaut.application" version "3.7.10"
+}
+
+group = "com.algorithm.engine"
+version = "0.1"
+
+/* ===== Repositories for ALL modules ===== */
+allprojects {
+    repositories {
+        mavenCentral()
+    }
+}
+
+/* ===== Java 11 for ALL submodules (after plugins) ===== */
+subprojects {
+    plugins.withType(JavaPlugin).configureEach {
+        java {
+            toolchain {
+                languageVersion = JavaLanguageVersion.of(11)
+            }
+        }
+    }
+}
+
+dependencies {
+    annotationProcessor("io.micronaut:micronaut-http-validation")
+
+    implementation("io.micronaut:micronaut-http-client")
+    implementation("io.micronaut:micronaut-jackson-databind")
+    implementation("jakarta.annotation:jakarta.annotation-api")
+
+    runtimeOnly("ch.qos.logback:logback-classic")
+
+    implementation project(":algorithm-api")
+    implementation project(":algorithm-sdk")
+}
+
+application {
+    mainClass.set("com.algorithm.engine.Application")
+}
+
+micronaut {
+    runtime("netty")
+    testRuntime("junit5")
+    processing {
+        incremental(true)
+        annotations("com.algorithm.engine.*")
+    }
+}
+
+graalvmNative.toolchainDetection = false

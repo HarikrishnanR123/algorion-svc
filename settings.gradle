@@ -1,0 +1,13 @@
+
+
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "algorithm-svc"
+
+include("algorithm-api")
+include("algorithm-sdk")
