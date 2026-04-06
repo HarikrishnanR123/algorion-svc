@@ -1,0 +1,29 @@
+plugins {
+    id "io.micronaut.application"
+}
+
+dependencies {
+    implementation(project(":algorithm-sdk"))
+
+    implementation(platform("io.micronaut:micronaut-bom:3.10.1"))
+    implementation("io.micronaut:micronaut-runtime")
+    implementation("io.micronaut:micronaut-http-server-netty")
+
+    annotationProcessor("io.micronaut:micronaut-inject-java")
+    annotationProcessor("io.micronaut:micronaut-validation")
+
+    runtimeOnly("ch.qos.logback:logback-classic")
+}
+
+application {
+    mainClass.set("io.algorithm.engine.Application")
+}
+
+micronaut {
+    runtime("netty")
+    testRuntime("junit5")
+    processing {
+        incremental(true)
+        annotations("io.algorithm.engine.*")
+    }
+}
